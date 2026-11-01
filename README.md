@@ -1,4 +1,4 @@
-# Université de Montréal (universite-de-montreal)
+# Université de Montréal
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,101 +64,156 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Université de Montréal (UdeM) is a leading French-language public research university in Montréal, Québec, Canada, ranked #95 in the QS World University Rankings 2025. This repository catalogs UdeM's public, machine-readable developer and API footprint as an APIs.json provider profile. That footprint is modest and research/library oriented — there is no single unified developer portal — and is captured here without fabricating any endpoints.
+Université de Montréal (UdeM) is Québec's largest French-language public research university and, with its two affiliated schools, the second-largest research complex in Canada. Its programmable footprint is small, real, and almost entirely research-facing — and it is important to say plainly what UdeM does and does not operate, because this profile previously claimed 36 APIs it does not have. UdeM genuinely operates two machine-readable surfaces. The first is the SADVR REST API (Service d'accès aux données de la Vitrine-Recherche), built in-house by the Centre d'expertise numérique pour la recherche and serving UdeM's faculties, departments, job titles, programmes, disciplines, research-expertise keywords and its own persistent identifiers (idsadvr) for 3,516 indexed researchers and 429 research units — read-only, keyless, French-first, documented on the institution's own wiki, and confirmed live on 2026-08-30. The second is UdeM's Shibboleth Identity Provider, which publishes SAML 2.0 entity metadata under the institution's own domain; it is institution-operated by definition and is the kind of surface this cohort systematically fails to catalogue. Everything else in UdeM's footprint is a tenancy. PAPYRUS, the institutional repository, moved to Scholaris, the CRKN-hosted national DSpace service, so its OAI-PMH and DSpace REST contracts are DSpace's. UdeM's research data lives in a collection on Borealis, the shared Canadian Dataverse operated by Scholars Portal, so that contract is Dataverse's. Library discovery runs on OCLC WorldCat, and the LMS is Moodle. The data in all four is UdeM's; the engineering is not. There is no central developer portal, no self-service credential, no OAuth authorization server and no published status page. api.umontreal.ca resolves and answers, but returns HTTP 400 with an empty body on every anonymous path and is documented nowhere — an internal gateway, not a public API.
 
-- APIs.json: https://raw.githubusercontent.com/api-evangelist/universite-de-montreal/refs/heads/main/apis.yml
-- Run with Naftiko: https://github.com/naftiko/fleet?utm_source=api-evangelist&utm_medium=readme&utm_campaign=universite-de-montreal-api-evangelist&utm_content=repo
+**Areas:** University · Higher Education · Education · Canada · Québec · French Language · U15 · Public Research University · Research · Research Data · Research Expertise · Identity Federation
 
-## Type
+## Université de Montréal on APIs.io
 
-- Type: Index
-- Position: Consumer
-- Access: 3rd-Party
+Everything profiled for Université de Montréal is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/universite-de-montreal/](https://apis.io/providers/universite-de-montreal/)** — or go straight to one of the APIs or properties below.
 
-## Tags
+### APIs (9)
 
-University, Higher Education, Education, Canada, Québec, French Language, U15, Public Research University, Research, Research Data, Research Expertise, Identity Federation, Institutional Repository, Library, Open Access, OAI-PMH, Shibboleth, SAML
+- [UdeM Shibboleth Identity Provider (SAML metadata)](https://apis.io/apis/universite-de-montreal/shibboleth-idp/) — Université de Montréal's campus single sign-on, published as machine-readable SAML 2.0 entity metadata. The document declares an IDPSSODescriptor supporting…
+- [PAPYRUS OAI-PMH Endpoint (institutional repository)](https://apis.io/apis/universite-de-montreal/papyrus-oai/) — OAI-PMH 2.0 harvesting interface for PAPYRUS, Université de Montréal's institutional repository of open-access theses, dissertations and scholarly output.…
+- [PAPYRUS DSpace REST API (HAL)](https://apis.io/apis/universite-de-montreal/papyrus-dspace-rest/) — The DSpace 8 REST API behind PAPYRUS, answering anonymously at the HAL root and advertising the repository's entry points as application/hal+json. Reads are…
+- [Borealis Dataverse — Université de Montréal collection](https://apis.io/apis/universite-de-montreal/borealis-dataverse/) — Université de Montréal's research-data collection inside Borealis, the Canadian national Dataverse. 452 UdeM datasets, each carrying a DataCite DOI under…
+- [WorldCat Discovery — Université de Montréal](https://apis.io/apis/universite-de-montreal/worldcat-discovery/) — Library discovery for the Université de Montréal libraries, delivered on OCLC WorldCat Discovery. Recorded as the institution's library-catalogue surface…
+- [Université de Montréal Identifiants API](https://apis.io/apis/universite-de-montreal/universite-de-montreal-identifiants-api/) — Persistent identifier (idsadvr) lookup for individuals and research units.
+- [Université de Montréal Informations API](https://apis.io/apis/universite-de-montreal/universite-de-montreal-informations-api/) — Full record retrieval by persistent identifier.
+- [Université de Montréal Recherche API](https://apis.io/apis/universite-de-montreal/universite-de-montreal-recherche-api/) — SOLR-backed search across the Vitrine-Recherche showcases.
+- [Université de Montréal Ressources API](https://apis.io/apis/universite-de-montreal/universite-de-montreal-ressources-api/) — Controlled reference values used to filter the identifier services.
 
-## APIs
+### Published properties
 
-Every surface carries an `x-operator` in `apis.yml`. A university is a federation of buyers, so
-who *operates* a surface matters more than whether a spec exists for it.
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-**Institution-operated (2)**
+#### JSON Schema (2)
 
-- **SADVR REST API (Vitrine-Recherche)** — `x-operator: institution`. UdeM's own read-only research
-  API, built by its Centre d'expertise numérique pour la recherche. Faculties, departments, job
-  titles, programmes, disciplines, research-expertise keywords, and UdeM's own persistent
-  identifiers (idsadvr) for 3,516 researchers and 429 research units. No API key. GET only.
-  Base: https://www.recherche.umontreal.ca/vitrine/rest/api/1.8/umontreal —
-  Docs: https://wiki.umontreal.ca/spaces/DOC/pages/294781211/API+REST+%E2%80%93+Description+technique —
-  Contract: [openapi/universite-de-montreal-sadvr-openapi.yml](openapi/universite-de-montreal-sadvr-openapi.yml)
-- **UdeM Shibboleth Identity Provider** — `x-operator: institution`. SAML 2.0 entity metadata
-  published under the institution's own domain, scope `umontreal.ca`.
-  Metadata: https://shibboleth.umontreal.ca/idp/shibboleth
+The data models the API reads and writes.
 
-**Tenancies (4)** — UdeM's data, someone else's contract. Recorded as relationships; the vendor's
-spec is deliberately *not* saved here.
+- [SADVR Reference Resource Envelope](https://apis.io/schemas/universite-de-montreal/universite-de-montreal-sadvr-ressource/)
+- [SADVR Research Unit (unité de recherche)](https://apis.io/schemas/universite-de-montreal/universite-de-montreal-sadvr-uniterech/)
 
-- **PAPYRUS OAI-PMH** — `x-operator: tenant`. Scholaris (CRKN-hosted DSpace). 18 metadata prefixes.
-  Base: https://umontreal.scholaris.ca/server/oai/request
-- **PAPYRUS DSpace REST (HAL)** — `x-operator: tenant`. Base: https://umontreal.scholaris.ca/server/api
-- **Borealis Dataverse — UdeM collection** — `x-operator: tenant`. Collection 75123, 452 datasets
-  with DataCite DOIs under 10.5683, on the shared national instance operated by Scholars Portal.
-  Docs: https://borealisdata.ca/dataverse/montreal
-- **WorldCat Discovery** — `x-operator: tenant`. OCLC. https://umontreal.on.worldcat.org/discovery
+#### JSON-LD (1)
 
-## Plans / Rate Limits / FinOps
+Linked-data contexts for the provider's vocabulary.
 
-- Plans & Pricing: [plans/universite-de-montreal-plans-pricing.yml](plans/universite-de-montreal-plans-pricing.yml)
-- Rate Limits: [rate-limits/universite-de-montreal-rate-limits.yml](rate-limits/universite-de-montreal-rate-limits.yml)
-- FinOps: [finops/universite-de-montreal-finops.yml](finops/universite-de-montreal-finops.yml)
+- [Universite De Montreal Context](https://apis.io/jsonld/universite-de-montreal/universite-de-montreal-context/)
 
-## Timestamps
+#### Vocabulary (1)
 
-- Created: 2026-06-03
-- Modified: 2026-08-30
+The provider's domain terms, defined.
 
-## Common Properties
+- [Université de Montréal Borealis Dataverse Vocabulary](https://apis.io/vocabularies/universite-de-montreal/universite-de-montreal-vocabulary/)
 
-- Website: https://www.umontreal.ca/en/
-- GitHub: https://github.com/bibudem (official UdeM Libraries org)
-- LinkedIn: https://www.linkedin.com/school/universite-de-montreal/
-- Review: [review.yml](review.yml)
+#### Examples (4)
 
-## Notes
+Example requests and responses.
 
-**2026-08-30 — re-profiled under the university pipeline. This was a correction, and it lowered the
-apparent footprint on purpose.**
+- [Universite De Montreal Sadvr Ressource Domaineetude Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-domaineetude-example/)
+- [Universite De Montreal Sadvr Ressource Faculte Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-faculte-example/)
+- [Universite De Montreal Sadvr Ressource Langue Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-langue-example/)
+- [Universite De Montreal Sadvr Ressource Typeuniterech Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-typeuniterech-example/)
 
-- This repo previously held **36 OpenAPI documents and 38 `apis[]` entries**. All 36 were the
-  **Dataverse product's own contract** — a title five to eight other institutions in this cohort
-  also ship — harvested from the shared Borealis instance and then re-based by our own
-  `refine-openapis` step onto `umontreal.scholaris.ca`, a DSpace host that does not serve the
-  Dataverse API at all. The 36 specs and the 88 artifacts derived from them were removed file by
-  file. The Borealis relationship is retained as a single tenant entry.
-- **The SADVR API was recorded as dead. It is not.** UdeM's own documentation gives an example URL
-  reading `ressource/langues`; the deployment serves the singular `ressource/langue`. That one
-  character, plus an undocumented HTML 404 where the docs promise a JSON error, produced a false
-  "testing/legacy endpoint" verdict in June 2026. Fifteen documented routes were re-probed on
-  2026-08-30 and returned 200 `application/json`. The `baseURL` is now recorded.
-- **New find: UdeM's Shibboleth Identity Provider.** Live SAML 2.0 entity metadata under the
-  institution's own domain, plus a 200 `/idp/status` operational report. Institution-operated by
-  definition, machine-readable, and absent from the June profile.
-- The documented SADVR base *itself* returns 404 — the API exposes no root resource. Every route
-  beneath it answers. A pointer grader reading only the base will under-grade this surface.
-- `api.umontreal.ca` resolves (132.204.8.11) and answers **HTTP 400 with an empty body** on every
-  anonymous path, and is named in no documentation. Recorded as evidence of an internal gateway,
-  **not** as an API.
-- SADVR serves researcher names, institutional emails, phone numbers and office locations with **no
-  credential and no rate limit**. Its `consentement` / `exclusion` flags are the only control, and
-  they are advisory to the consumer. Example payloads in this repo are drawn only from the
-  non-personal reference endpoints.
-- No developer portal, no open-data portal, no OAuth authorization server, no status page, no
-  `llms.txt`, no ORCID cross-walk.
-- The LinkedIn school page returns HTTP 999 — LinkedIn's bot-block, graded live, not absent.
-- No endpoints, API keys, or base URLs were invented; only confirmed public resources are listed.
+#### Governance rules (1)
 
-## Maintainers
+Spectral rulesets for the provider's contracts.
 
-- Kin Lane — kin@apievangelist.com
+- [Université de Montréal — sadvr rules](https://apis.io/rules/universite-de-montreal/universite-de-montreal-sadvr-rules/)
+
+#### Security (2)
+
+Authentication, trust centre, and vulnerability disclosure.
+
+- [Universite De Montreal Authentication](https://apis.io/security/universite-de-montreal/universite-de-montreal-authentication/)
+- [Universite De Montreal Domain Security](https://apis.io/security/universite-de-montreal/universite-de-montreal-domain-security/)
+
+#### OAuth scopes (1)
+
+The permissions the API asks for.
+
+- [Universite De Montreal Scopes](https://apis.io/scopes/universite-de-montreal/universite-de-montreal-scopes/)
+
+#### Plans and pricing (1)
+
+Published plans, tiers and prices.
+
+- [Universite De Montreal Plans Pricing](https://apis.io/plans/universite-de-montreal/universite-de-montreal-plans-pricing/)
+
+#### Rate limits (1)
+
+Published request limits.
+
+- [Universite De Montreal Rate Limits](https://apis.io/rate-limits/universite-de-montreal/universite-de-montreal-rate-limits/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [Universite De Montreal Finops](https://apis.io/finops/universite-de-montreal/universite-de-montreal-finops/)
+
+## Where to find this API
+
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
+
+- [Website](https://www.umontreal.ca/en/)
+- [Documentation](https://wiki.umontreal.ca/spaces/DOC/pages/294781211/API+REST+%E2%80%93+Description+technique)
+- [API reference](https://wiki.umontreal.ca/spaces/DOC/overview)
+- [Blog](https://nouvelles.umontreal.ca/)
+- [Terms of service](https://vie-privee.umontreal.ca/conditions-dutilisation/)
+- [Privacy policy](https://vie-privee.umontreal.ca/confidentialite/)
+- [GitHub](https://github.com/bibudem)
+
+## API Evangelist rating
+
+**Kin Score 29.5** — thin · rubric 0.24.0 · scored 2026-10-17
+
+| Facet | Score |
+|---|---|
+| Discoverability | 57.1 |
+| Contract quality | 25.6 |
+| Contract governance | 21.2 |
+| Operational transparency | 7.9 |
+| Developer ergonomics | 31.0 |
+| Access clarity | 26.3 |
+
+**Agent readiness 21.6** — agent-aware
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | — |
+| Reversibility Documented | na |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | na |
+| Error Semantics | — |
+| OpenAPI Examples | partial |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | na |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+
+**Regulatory alignment 34.3** — Education & Research
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/universite-de-montreal/](https://apis.io/providers/universite-de-montreal/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for Université de Montréal: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/universite-de-montreal/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
