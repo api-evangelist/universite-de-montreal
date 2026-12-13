@@ -64,7 +64,10 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-Université de Montréal (UdeM) is Québec's largest French-language public research university and, with its two affiliated schools, the second-largest research complex in Canada. Its programmable footprint is small, real, and almost entirely research-facing — and it is important to say plainly what UdeM does and does not operate, because this profile previously claimed 36 APIs it does not have. UdeM genuinely operates two machine-readable surfaces. The first is the SADVR REST API (Service d'accès aux données de la Vitrine-Recherche), built in-house by the Centre d'expertise numérique pour la recherche and serving UdeM's faculties, departments, job titles, programmes, disciplines, research-expertise keywords and its own persistent identifiers (idsadvr) for 3,516 indexed researchers and 429 research units — read-only, keyless, French-first, documented on the institution's own wiki, and confirmed live on 2026-08-30. The second is UdeM's Shibboleth Identity Provider, which publishes SAML 2.0 entity metadata under the institution's own domain; it is institution-operated by definition and is the kind of surface this cohort systematically fails to catalogue. Everything else in UdeM's footprint is a tenancy. PAPYRUS, the institutional repository, moved to Scholaris, the CRKN-hosted national DSpace service, so its OAI-PMH and DSpace REST contracts are DSpace's. UdeM's research data lives in a collection on Borealis, the shared Canadian Dataverse operated by Scholars Portal, so that contract is Dataverse's. Library discovery runs on OCLC WorldCat, and the LMS is Moodle. The data in all four is UdeM's; the engineering is not. There is no central developer portal, no self-service credential, no OAuth authorization server and no published status page. api.umontreal.ca resolves and answers, but returns HTTP 400 with an empty body on every anonymous path and is documented nowhere — an internal gateway, not a public API.
+Université de Montréal (UdeM) is Québec's largest French-language public research university and, with its two affiliated schools, the second-largest research complex in Canada. Its programmable footprint is small, real, and almost entirely research-facing — and it is important to say plainly what UdeM does and does not operate, because this profile previously claimed 36 APIs it does not have.
+UdeM genuinely operates two machine-readable surfaces. The first is the SADVR REST API (Service d'accès aux données de la Vitrine-Recherche), built in-house by the Centre d'expertise numérique pour la recherche and serving UdeM's faculties, departments, job titles, programmes, disciplines, research-expertise keywords and its own persistent identifiers (idsadvr) for 3,516 indexed researchers and 429 research units — read-only, keyless, French-first, documented on the institution's own wiki, and confirmed live on 2026-08-30. The second is UdeM's Shibboleth Identity Provider, which publishes SAML 2.0 entity metadata under the institution's own domain; it is institution-operated by definition and is the kind of surface this cohort systematically fails to catalogue.
+Everything else in UdeM's footprint is a tenancy. PAPYRUS, the institutional repository, moved to Scholaris, the CRKN-hosted national DSpace service, so its OAI-PMH and DSpace REST contracts are DSpace's. UdeM's research data lives in a collection on Borealis, the shared Canadian Dataverse operated by Scholars Portal, so that contract is Dataverse's. Library discovery runs on OCLC WorldCat, and the LMS is Moodle. The data in all four is UdeM's; the engineering is not.
+There is no central developer portal, no self-service credential, no OAuth authorization server and no published status page. api.umontreal.ca resolves and answers, but returns HTTP 400 with an empty body on every anonymous path and is documented nowhere — an internal gateway, not a public API.
 
 **Areas:** University · Higher Education · Education · Canada · Québec · French Language · U15 · Public Research University · Research · Research Data · Research Expertise · Identity Federation
 
@@ -87,6 +90,12 @@ Everything profiled for Université de Montréal is published on APIs.io rather 
 ### Published properties
 
 Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
+
+#### Agentic access (1)
+
+Which operations an agent can call, which act, and which need a human in the loop.
+
+- [Université de Montréal Agentic Access](https://apis.io/agentic-access/universite-de-montreal/universite-de-montreal-agentic-access/)
 
 #### JSON Schema (2)
 
@@ -111,47 +120,48 @@ The provider's domain terms, defined.
 
 Example requests and responses.
 
-- [Universite De Montreal Sadvr Ressource Domaineetude Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-domaineetude-example/)
-- [Universite De Montreal Sadvr Ressource Faculte Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-faculte-example/)
-- [Universite De Montreal Sadvr Ressource Langue Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-langue-example/)
-- [Universite De Montreal Sadvr Ressource Typeuniterech Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-typeuniterech-example/)
+- [Université de Montréal Sadvr Ressource Domaineetude Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-domaineetude-example/)
+- [Université de Montréal Sadvr Ressource Faculte Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-faculte-example/)
+- [Université de Montréal Sadvr Ressource Langue Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-langue-example/)
+- [Université de Montréal Sadvr Ressource Typeuniterech Example](https://apis.io/examples/universite-de-montreal/universite-de-montreal-sadvr-ressource-typeuniterech-example/)
 
-#### Governance rules (1)
+#### Governance rules (2)
 
 Spectral rulesets for the provider's contracts.
 
+- [Université de Montréal API Rules](https://apis.io/rules/universite-de-montreal/universite-de-montreal-rules/)
 - [Université de Montréal — sadvr rules](https://apis.io/rules/universite-de-montreal/universite-de-montreal-sadvr-rules/)
 
 #### Security (2)
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Universite De Montreal Authentication](https://apis.io/security/universite-de-montreal/universite-de-montreal-authentication/)
-- [Universite De Montreal Domain Security](https://apis.io/security/universite-de-montreal/universite-de-montreal-domain-security/)
+- [Université de Montréal Authentication](https://apis.io/security/universite-de-montreal/universite-de-montreal-authentication/)
+- [Université de Montréal Domain Security](https://apis.io/security/universite-de-montreal/universite-de-montreal-domain-security/)
 
 #### OAuth scopes (1)
 
 The permissions the API asks for.
 
-- [Universite De Montreal Scopes](https://apis.io/scopes/universite-de-montreal/universite-de-montreal-scopes/)
+- [Université de Montréal Scopes](https://apis.io/scopes/universite-de-montreal/universite-de-montreal-scopes/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Universite De Montreal Plans Pricing](https://apis.io/plans/universite-de-montreal/universite-de-montreal-plans-pricing/)
+- [Université de Montréal Plans Pricing](https://apis.io/plans/universite-de-montreal/universite-de-montreal-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Universite De Montreal Rate Limits](https://apis.io/rate-limits/universite-de-montreal/universite-de-montreal-rate-limits/)
+- [Université de Montréal Rate Limits](https://apis.io/rate-limits/universite-de-montreal/universite-de-montreal-rate-limits/)
 
 #### FinOps (1)
 
 What the API costs to run, by operation.
 
-- [Universite De Montreal Finops](https://apis.io/finops/universite-de-montreal/universite-de-montreal-finops/)
+- [Université de Montréal Finops](https://apis.io/finops/universite-de-montreal/universite-de-montreal-finops/)
 
 ## Where to find this API
 
@@ -167,18 +177,18 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 ## API Evangelist rating
 
-**Kin Score 29.5** — thin · rubric 0.24.0 · scored 2026-10-17
+**Kin Score 30.6** — thin · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 57.1 |
-| Contract quality | 25.6 |
+| Contract quality | 28.1 |
 | Contract governance | 21.2 |
-| Operational transparency | 7.9 |
+| Operational transparency | 9.5 |
 | Developer ergonomics | 31.0 |
-| Access clarity | 26.3 |
+| Access clarity | 31.9 |
 
-**Agent readiness 21.6** — agent-aware
+**Agent readiness 30.8** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -188,8 +198,8 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | MCP Server | — |
 | Auth Clarity | bearer (partial credit) |
 | Idempotency | na |
-| Error Semantics | — |
-| OpenAPI Examples | partial |
+| Error Semantics | verified |
+| OpenAPI Examples | verified |
 | Rate Limit Signal | derived (partial credit) |
 | Event Surface Described | — |
 | Agent Skills | — |
@@ -201,8 +211,15 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Protected Resource Metadata | — |
 | Dynamic Client Registration | — |
 | Agentic Commerce | — |
+| Pagination Ratio | — |
+| Operation Distinctiveness | distinct |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 34.3** — Education & Research
+**Regulatory alignment 28.4** — Education & Research
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/universite-de-montreal/](https://apis.io/providers/universite-de-montreal/).
 
